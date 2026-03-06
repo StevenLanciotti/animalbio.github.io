@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colleton County Animal Shelter — Find Your Dog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sky:        #4CAEDC;
+      --sky-dark:   #1A87B8;
+      --sky-deeper: #0D6A94;
+      --sky-light:  #DFF0F9;
+      --sky-pale:   #F2F9FD;
+      --navy:       #0D3B5E;
+      --slate:      #4A6D8C;
+      --gold:       #F59E0B;
+      --gold-dark:  #D97706;
+      --white:      #FFFFFF;
+      --border:     #C5E4F4;
+      --shadow:     0 2px 14px rgba(13,59,94,.08);
+      --shadow-lg:  0 8px 30px rgba(13,59,94,.14);
+      --radius:     14px;
+      --radius-sm:  8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Raleway', system-ui, sans-serif;
+      background: var(--sky-pale);
+      color: var(--navy);
+      min-height: 100vh;
+    }
+
+    /* ── Header ─────────────────────────────────────── */
+    header {
+      background: linear-gradient(135deg, var(--sky-deeper) 0%, var(--sky-dark) 55%, var(--sky) 100%);
+      color: var(--white);
+      padding: 0;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 30px 32px 26px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .logo-paw {
+      font-size: 3rem;
+      line-height: 1;
+      margin-top: 4px;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,.2));
+    }
+    .header-text {}
+    .shelter-title {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -.5px;
+      line-height: 1.1;
+    }
+    .shelter-subtitle {
+      font-size: .95rem;
+      font-weight: 600;
+      opacity: .8;
+      margin-top: 3px;
+    }
+    .header-tagline {
+      font-size: 1rem;
+      opacity: .9;
+      margin-top: 10px;
+      font-weight: 600;
+      line-height: 1.5;
+      max-width: 500px;
+    }
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .meta-pill {
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 20px;
+      padding: 4px 13px;
+      font-size: .8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      color: inherit;
+      transition: background .15s;
+    }
+    .meta-pill:hover { background: rgba(255,255,255,.25); }
+
+    /* ── Fee Banner ──────────────────────────────────── */
+    .fee-strip {
+      background: var(--navy);
+      color: var(--sky-light);
+      text-align: center;
+      font-size: .82rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      letter-spacing: .01em;
+    }
+    .fee-strip a { color: var(--sky); text-decoration: none; }
+
+    /* ── Sticky Filter Bar ───────────────────────────── */
+    .filter-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 2px solid var(--border);
+      box-shadow: 0 2px 10px rgba(13,59,94,.1);
+    }
+    .filter-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+    .filter-label {
+      font-size: .72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--slate);
+    }
+    .f-btn {
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: .8rem;
+      font-weight: 800;
+      font-family: 'Raleway', sans-serif;
+      cursor: pointer;
+      background: var(--white);
+      color: var(--slate);
+      transition: all .15s;
+      white-space: nowrap;
+      line-height: 1;
+    }
+    .f-btn:hover { border-color: var(--sky); color: var(--sky-dark); }
+    .f-btn.active { background: var(--sky); border-color: var(--sky); color: var(--white); }
+    .f-btn.f-kids.active  { background: #16a34a; border-color: #16a34a; }
+    .f-btn.f-dogs.active  { background: var(--sky-dark); border-color: var(--sky-dark); }
+    .f-btn.f-cats.active  { background: #7c3aed; border-color: #7c3aed; }
+    .f-btn.f-clear { border-style: dashed; font-weight: 700; }
+
+    .filter-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .results-count { font-size: .82rem; font-weight: 700; color: var(--slate); }
+    .view-toggle { display: flex; border: 2px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .view-btn {
+      border: none;
+      padding: 5px 12px;
+      font-size: .78rem;
+      font-weight: 800;
+      font-family: 'Raleway', sans-serif;
+      cursor: pointer;
+      background: var(--white);
+      color: var(--slate);
+      transition: all .12s;
+    }
+    .view-btn + .view-btn { border-left: 2px solid var(--border); }
+    .view-btn.active { background: var(--sky); color: var(--white); }
+
+    /* ── Main Content ────────────────────────────────── */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 32px 72px;
+    }
+
+    /* ── Browse / Filter mode ────────────────────────── */
+    .browse-view { display: block; }
+    .browse-view.hidden { display: none; }
+    .filter-view { display: none; }
+    .filter-view.active { display: block; }
+
+    /* ── Collection Section ──────────────────────────── */
+    .collection {
+      margin-bottom: 52px;
+    }
+    .collection-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .collection-emoji { font-size: 1.7rem; line-height: 1; }
+    .collection-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .collection-desc {
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+    .collection-count {
+      margin-left: auto;
+      background: var(--sky-light);
+      color: var(--sky-dark);
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: .78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* ── Horizontal Scroll Row ───────────────────────── */
+    .scroll-wrapper {
+      position: relative;
+    }
+    .scroll-row {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding: 6px 4px 16px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--sky) var(--sky-light);
+    }
+    .scroll-row::-webkit-scrollbar { height: 5px; }
+    .scroll-row::-webkit-scrollbar-track { background: var(--sky-light); border-radius: 10px; }
+    .scroll-row::-webkit-scrollbar-thumb { background: var(--sky); border-radius: 10px; }
+
+    .scroll-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(calc(-50% - 10px));
+      z-index: 10;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--sky);
+      color: var(--sky-dark);
+      font-size: 1.3rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(13,59,94,.15);
+      transition: all .15s;
+      line-height: 1;
+      font-family: 'Raleway', sans-serif;
+    }
+    .scroll-arrow:hover { background: var(--sky); color: var(--white); }
+    .scroll-arrow.left  { left: -18px; }
+    .scroll-arrow.right { right: -18px; }
+    .scroll-arrow[disabled] { opacity: .3; pointer-events: none; }
+
+    /* ── Dog Card ────────────────────────────────────── */
+    .dog-card {
+      flex: 0 0 268px;
+      scroll-snap-align: start;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 2px solid transparent;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: transform .18s, box-shadow .18s, border-color .18s;
+    }
+    .dog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--sky);
+    }
+
+    /* Filter view: grid cards stretch to fill */
+    .filter-grid .dog-card {
+      flex: none;
+      width: 100%;
+    }
+
+    .card-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, var(--sky-light) 0%, var(--sky) 100%);
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .card-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform .3s;
+    }
+    .dog-card:hover .card-photo img { transform: scale(1.04); }
+    .card-photo .no-photo {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.5rem;
+      opacity: .35;
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: .7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      backdrop-filter: blur(6px);
+    }
+    .s-available   { background: rgba(220,252,231,.92); color: #15803d; }
+    .s-foster      { background: rgba(219,234,254,.92); color: #1e40af; }
+    .s-fosterAdopt { background: rgba(237,233,254,.92); color: #6d28d9; }
+
+    .card-body {
+      padding: 14px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+    .card-name {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+    .card-breed {
+      font-size: .77rem;
+      font-weight: 700;
+      color: var(--slate);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-meta {
+      font-size: .77rem;
+      font-weight: 700;
+      color: var(--sky-dark);
+    }
+    .card-bio {
+      font-size: .82rem;
+      font-weight: 600;
+      color: #4a6d8c;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .tag {
+      border-radius: 20px;
+      padding: 2px 9px;
+      font-size: .7rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .t-kids   { background: #dcfce7; color: #15803d; }
+    .t-dogs   { background: var(--sky-light); color: var(--sky-dark); }
+    .t-cats   { background: #ede9fe; color: #6d28d9; }
+    .t-puppy  { background: #fce7f3; color: #be185d; }
+    .t-senior { background: #fef3c7; color: #92400e; }
+
+    .card-footer {
+      border-top: 1.5px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-size-age { font-size: .75rem; font-weight: 700; color: var(--slate); }
+    .meet-btn {
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: .78rem;
+      font-weight: 900;
+      font-family: 'Raleway', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .15s;
+    }
+    .meet-btn:hover { background: var(--gold-dark); }
+
+    /* ── Filter Grid (flat view) ─────────────────────── */
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .filter-grid .dog-card {
+      flex: none;
+    }
+    .filter-grid .dog-card.card-hidden { display: none; }
+
+    .no-results {
+      text-align: center;
+      padding: 64px 20px;
+      color: var(--slate);
+      display: none;
+    }
+    .no-results.visible { display: block; }
+    .no-results .nr-emoji { font-size: 3.5rem; margin-bottom: 14px; }
+    .no-results strong { font-size: 1.1rem; }
+
+    /* ── Section divider ─────────────────────────────── */
+    .section-divider {
+      border: none;
+      border-top: 2px solid var(--border);
+      margin: 0 0 48px;
+    }
+
+    /* ── AI Match Section ───────────────────────────── */
+    .ai-section {
+      background: var(--white);
+      border-bottom: 2px solid var(--border);
+      padding: 22px 0;
+    }
+    .ai-section-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .ai-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      color: var(--sky-dark);
+      margin-bottom: 9px;
+    }
+    .ai-sparkle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      background: var(--sky-light);
+      border-radius: 50%;
+      font-size: .8rem;
+    }
+    .ai-input-row {
+      display: flex;
+      gap: 10px;
+      max-width: 860px;
+    }
+    .ai-input {
+      flex: 1;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-family: 'Raleway', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--sky-pale);
+      outline: none;
+      transition: border-color .15s, background .15s;
+    }
+    .ai-input:focus { border-color: var(--sky); background: var(--white); }
+    .ai-input::placeholder { color: #9cbdd4; font-weight: 600; }
+    .ai-go {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 11px 22px;
+      font-family: 'Raleway', sans-serif;
+      font-size: .85rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s;
+      flex-shrink: 0;
+    }
+    .ai-go:hover { background: var(--sky-deeper); }
+    .ai-go:disabled { opacity: .55; cursor: not-allowed; }
+
+    .ai-results {
+      display: none;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1.5px solid var(--border);
+    }
+    .ai-results.visible { display: block; }
+    .ai-results-heading {
+      font-size: .88rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .ai-results-heading em { font-style: normal; color: var(--sky-dark); }
+    .ai-cards-row {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--sky) var(--sky-light);
+      padding-bottom: 8px;
+    }
+    .ai-cards-row::-webkit-scrollbar { height: 4px; }
+    .ai-cards-row::-webkit-scrollbar-thumb { background: var(--sky); border-radius: 4px; }
+    .ai-dog-card {
+      flex: 0 0 220px;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform .18s, border-color .18s, box-shadow .18s;
+    }
+    .ai-dog-card:hover { transform: translateY(-3px); border-color: var(--sky); box-shadow: var(--shadow-lg); }
+    .ai-card-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: var(--sky-light);
+      flex-shrink: 0;
+    }
+    .ai-card-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform .3s;
+    }
+    .ai-dog-card:hover .ai-card-photo img { transform: scale(1.04); }
+    .ai-card-body { padding: 12px 14px 8px; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+    .ai-card-name { font-size: 1.05rem; font-weight: 900; color: var(--navy); }
+    .ai-card-breed { font-size: .74rem; font-weight: 700; color: var(--slate); }
+    .ai-card-bio {
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--slate);
+      line-height: 1.45;
+      margin-top: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ai-match-reason {
+      background: var(--sky-light);
+      border-top: 1.5px solid var(--border);
+      padding: 9px 14px;
+      font-size: .74rem;
+      font-weight: 700;
+      color: var(--sky-deeper);
+      line-height: 1.45;
+      font-style: italic;
+    }
+    .ai-no-match { font-size: .88rem; color: var(--slate); font-weight: 600; padding: 6px 0; }
+    .ai-clear {
+      background: none;
+      border: none;
+      font-family: 'Raleway', sans-serif;
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--slate);
+      cursor: pointer;
+      padding: 0;
+      margin-top: 12px;
+      text-decoration: underline;
+    }
+    .ai-clear:hover { color: var(--navy); }
+
+    /* ── Footer ─────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      color: var(--sky-light);
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 32px 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .footer-col strong {
+      display: block;
+      font-size: .85rem;
+      font-weight: 900;
+      color: var(--sky);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .footer-col a, .footer-col p {
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--sky-light);
+      text-decoration: none;
+      line-height: 1.7;
+    }
+    .footer-col a:hover { color: var(--sky); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 16px;
+      text-align: center;
+      font-size: .78rem;
+      opacity: .55;
+    }
+
+    /* ── Responsive ──────────────────────────────────── */
+    @media (max-width: 700px) {
+      .header-inner  { padding: 20px 18px; }
+      main           { padding: 20px 18px 60px; }
+      .filter-bar-inner { padding: 10px 18px; }
+      .shelter-title { font-size: 1.4rem; }
+      .scroll-arrow  { display: none; }
+      .filter-right  { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══════════════════════════════════════ -->
+<header>
+  <div class="header-inner">
+    <span class="logo-paw">🐾</span>
+    <div class="header-text">
+      <div class="shelter-title">Colleton County Animal Shelter</div>
+      <div class="shelter-subtitle">Walterboro, South Carolina</div>
+      <p class="header-tagline">85+ dogs waiting to love you back. Find the one who fits your life.</p>
+      <div class="header-meta">
+        <span class="meta-pill">📍 33 Poor Farm Rd, Walterboro SC</span>
+        <a class="meta-pill" href="tel:8438932651">📞 (843) 893-2651</a>
+        <a class="meta-pill" href="mailto:colletonpetrescue@gmail.com">✉️ colletonpetrescue@gmail.com</a>
+        <span class="meta-pill">🕐 Mon–Fri 11am–3pm · Sat–Sun 11am–2pm</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ AI MATCH ════════════════════════════════════ -->
+<section class="ai-section">
+  <div class="ai-section-inner">
+    <div class="ai-eyebrow">
+      <span class="ai-sparkle">✨</span>
+      Smart Match — tell us about your life
+    </div>
+    <div class="ai-input-row">
+      <input
+        class="ai-input"
+        id="ai-input"
+        type="text"
+        placeholder="e.g. 'I'm a single girl, love hiking, live in an apartment with a cat, looking for a calm companion…'"
+        autocomplete="off"
+      />
+      <button class="ai-go" id="ai-go">Find My Dog →</button>
+    </div>
+    <div class="ai-results" id="ai-results">
+      <div class="ai-results-heading" id="ai-results-heading"></div>
+      <div class="ai-cards-row" id="ai-cards-row"></div>
+      <div class="ai-no-match" id="ai-no-match" style="display:none">
+        We couldn't narrow it down from that — try adding a few more details, or browse the collections below!
+      </div>
+      <button class="ai-clear" id="ai-clear">✕ Clear search</button>
+    </div>
+  </div>
+</section>
+
+<div class="fee-strip">
+  🏷️ Adoption fees: <strong>Dogs $90</strong> · <strong>Puppies (under 6 months) $150</strong> · All animals spayed/neutered, vaccinated &amp; microchipped &nbsp;|&nbsp;
+  <a href="https://www.adoptapet.com/shelter/83899-colleton-county-animal-shelter-walterboro-south-carolina#available-pets" target="_blank">View all 85+ pets on AdoptAPet →</a>
+</div>
+
+<!-- ═══ FILTER BAR ════════════════════════════════════ -->
+<div class="filter-bar">
+  <div class="filter-bar-inner">
+
+    <div class="filter-group">
+      <span class="filter-label">Home type</span>
+      <button class="f-btn f-kids" data-filter="kids">👧 Good with Kids</button>
+      <button class="f-btn f-dogs" data-filter="dogs">🐕 Good with Dogs</button>
+      <button class="f-btn f-cats" data-filter="cats">🐱 Good with Cats</button>
+    </div>
+
+    <div class="filter-divider"></div>
+
+    <div class="filter-group">
+      <span class="filter-label">Age</span>
+      <button class="f-btn" data-filter="puppy">Puppy</button>
+      <button class="f-btn" data-filter="young">Young</button>
+      <button class="f-btn" data-filter="adult">Adult</button>
+      <button class="f-btn" data-filter="senior">Senior</button>
+    </div>
+
+    <div class="filter-divider"></div>
+
+    <div class="filter-group">
+      <span class="filter-label">Size</span>
+      <button class="f-btn" data-filter="small">Small</button>
+      <button class="f-btn" data-filter="medium">Medium</button>
+      <button class="f-btn" data-filter="large">Large</button>
+    </div>
+
+    <div class="filter-divider"></div>
+    <button class="f-btn f-clear" data-filter="clear">✕ Clear</button>
+
+    <div class="filter-right">
+      <span class="results-count" id="results-count"></span>
+      <div class="view-toggle">
+        <button class="view-btn active" id="btn-browse">☰ Collections</button>
+        <button class="view-btn" id="btn-all">⊞ All Dogs</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ MAIN ══════════════════════════════════════════ -->
+<main>
+
+  <!-- BROWSE: Fun Collections -->
+  <div class="browse-view" id="browse-view">
+    <!-- collections injected by JS -->
+  </div>
+
+  <!-- FILTER: Flat grid -->
+  <div class="filter-view" id="filter-view">
+    <div class="filter-grid" id="filter-grid"></div>
+    <div class="no-results" id="no-results">
+      <div class="nr-emoji">🐾</div>
+      <strong>No dogs match your filters right now.</strong><br>
+      <span style="font-size:.88rem">Try removing a filter or two — your perfect pup might be hiding!</span>
+    </div>
+  </div>
+
+</main>
+
+<!-- ═══ FOOTER ════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <strong>Visit Us</strong>
+        <p>33 Poor Farm Road<br>Walterboro, SC 29488</p>
+      </div>
+      <div class="footer-col">
+        <strong>Hours</strong>
+        <p>Mon–Fri: 11am–3pm<br>Sat–Sun: 11am–2pm</p>
+      </div>
+      <div class="footer-col">
+        <strong>Contact</strong>
+        <a href="tel:8438932651">(843) 893-2651</a><br>
+        <a href="mailto:colletonpetrescue@gmail.com">colletonpetrescue@gmail.com</a>
+      </div>
+      <div class="footer-col">
+        <strong>More Pets</strong>
+        <a href="https://www.adoptapet.com/shelter/83899-colleton-county-animal-shelter-walterboro-south-carolina#available-pets" target="_blank">All 85+ on AdoptAPet →</a><br>
+        <a href="https://www.colletoncounty.org/animal-services/animal-shelter" target="_blank">Official Shelter Site →</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© Colleton County Animal Shelter · Walterboro, SC</div>
+  </div>
+</footer>
+
+<!-- ═══ SCRIPT ════════════════════════════════════════ -->
+<script>
+/* ════════════════════════════════════════════════════
+   DOG DATA
+   To add a dog: copy one entry, paste at the bottom of
+   the array (before the closing ]), fill in the fields.
+
+   Fields:
+     name, breed, ageMonths, ageDisplay, size
+     ("small"|"medium"|"large"|"xlarge"),
+     status ("available"|"foster"|"fosterAdopt"),
+     goodWithKids, goodWithDogs, goodWithCats (true/false/null)
+     bio  – full bio text; a snippet is shown automatically
+     photo – direct image URL, or "" for the paw placeholder
+     profileUrl – link to their AdoptAPet profile
+════════════════════════════════════════════════════ */
+const DOGS = [
+  {
+    name: "Gladys",
+    breed: "Labrador Retriever Mix",
+    ageMonths: 14,
+    ageDisplay: "1 yr 2 mos",
+    size: "medium",
+    status: "foster",
+    goodWithKids: false,
+    goodWithDogs: true,
+    goodWithCats: false,
+    bio: "If you're looking for a gentle soul who will follow you from room to room just to be near you, meet Gladys. At just one year old, she is a refined, quiet girl who is learning that the world is a much friendlier place than she once thought. Once Gladys feels safe, she becomes your loyal little sidekick — she'll quietly follow your lead, happy just to be in your presence. She is fully potty trained and carries herself with a quiet grace that's rare for a one-year-old.",
+    photo: "https://media.adoptapet.com/image/upload/f_auto,q_auto/1290151595",
+    profileUrl: "https://www.adoptapet.com/pet/47372585-walterboro-south-carolina-labrador-retriever-mix"
+  },
+  {
+    name: "Esther",
+    breed: "Labrador Retriever Mix",
+    ageMonths: 14,
+    ageDisplay: "1 yr 2 mos",
+    size: "medium",
+    status: "foster",
+    goodWithKids: false,
+    goodWithDogs: true,
+    goodWithCats: false,
+    bio: "Esther is a quiet, spotted beauty who is blooming more and more every day. She doesn't really bark and barely whimpers, making her a peaceful addition to a home. A crate superstar — she'll even tuck herself in when she needs a little 'me time.' She's discovering the joy of being a dog with a newfound love for toys, bones, and treats. Esther would thrive in a patient, low-key environment with plenty of positive reinforcement.",
+    photo: "https://media.adoptapet.com/image/upload/f_auto,q_auto/1290780528",
+    profileUrl: "https://www.adoptapet.com/pet/47398726-walterboro-south-carolina-labrador-retriever-mix"
+  },
+  {
+    name: "DG",
+    breed: "Rottweiler Mix",
+    ageMonths: 9,
+    ageDisplay: "9 months",
+    size: "medium",
+    status: "foster",
+    goodWithKids: false,
+    goodWithDogs: true,
+    goodWithCats: false,
+    bio: "At just 9 months old, DG has already proven she's tougher than most — and somehow still the softest soul in the room. She arrived needing medical care and was heartbreakingly underweight, but her recovery has been nothing short of incredible. And through it all? She chose joy. DG has never met a stranger. Every person is a best friend she hasn't leaned into yet. She lives for cuddles, thrives on attention, and when she gets excited — all four paws leave the ground in pure happiness. It's her signature move.",
+    photo: "https://media.adoptapet.com/image/upload/f_auto,q_auto/1290777137",
+    profileUrl: "https://www.adoptapet.com/pet/47398522-walterboro-south-carolina-rottweiler-mix"
+  },
+  {
+    name: "Bentley",
+    breed: "Cane Corso",
+    ageMonths: 49,
+    ageDisplay: "4 yrs 1 mo",
+    size: "large",
+    status: "fosterAdopt",
+    goodWithKids: true,
+    goodWithDogs: true,
+    goodWithCats: false,
+    bio: "Bentley is a big, beautiful soul with a heart as large as his paws. This gentle giant is great with kids and other dogs — the perfect addition to a busy, loving family. He's got the calm confidence of a dog who knows exactly who he is and exactly who he wants to be with: you. Click 'Meet Me' to reach out and learn more about this handsome guy.",
+    photo: "https://media.adoptapet.com/image/upload/f_auto,q_auto/1288294826",
+    profileUrl: "https://www.adoptapet.com/pet/46940112-walterboro-south-carolina-cane-corso"
+  },
+  {
+    name: "Tramp",
+    breed: "American Pit Bull Terrier Mix",
+    ageMonths: 28,
+    ageDisplay: "2 yrs 4 mos",
+    size: "medium",
+    status: "foster",
+    goodWithKids: true,
+    goodWithDogs: true,
+    goodWithCats: true,
+    bio: "Meet Tramp: the Professional Heart-Melter. Part cuddle-bug, part toy-connoisseur, 100% loyal companion. He might be a little shy at first — think of him as a gentleman waiting for a proper introduction. Treats are his love language, and once you provide a few, his whole face lights up and you've made a best friend for life. He's dog-friendly, cat-friendly, and house-trained. At 55 lbs, he's the ideal size for big hugs but won't take up the entire sofa. Maybe just half.",
+    photo: "https://media.adoptapet.com/image/upload/f_auto,q_auto/1288294052",
+    profileUrl: "https://www.adoptapet.com/pet/45968103-walterboro-south-carolina-american-pit-bull-terrier-mix"
+  },
+  {
+    name: "Boomer",
+    breed: "American Staffordshire Terrier Mix",
+    ageMonths: 38,
+    ageDisplay: "3 yrs 2 mos",
+    size: "medium",
+    status: "available",
+    goodWithKids: false,
+    goodWithDogs: false,
+    goodWithCats: false,
+    bio: "Boomer is one of our shelter sweethearts who's been waiting patiently for the right family to walk through the door. He's got a sturdy, handsome build and a calm presence that tells you he's been through a lot — and come out the other side ready for something better. Come by and meet him; his story is still being written, and it could start with you.",
+    photo: "https://media.adoptapet.com/image/upload/f_auto,q_auto/1290301132",
+    profileUrl: "https://www.adoptapet.com/pet/47378411-walterboro-south-carolina-american-staffordshire-terrier-mix"
+  },
+  {
+    name: "Justine",
+    breed: "Black Mouth Cur Mix",
+    ageMonths: 39,
+    ageDisplay: "3 yrs 3 mos",
+    size: "medium",
+    status: "available",
+    goodWithKids: false,
+    goodWithDogs: false,
+    goodWithCats: false,
+    bio: "Justine is a beautiful, soulful girl looking for her person. She has the kind of eyes that make you stop and think, 'that one.' She's been waiting at the shelter for someone who sees what we see — a dog with so much love left to give. Give her a chance and she will give you everything she has. Come meet Justine and see for yourself.",
+    photo: "https://media.adoptapet.com/image/upload/f_auto,q_auto/1290299861",
+    profileUrl: "https://www.adoptapet.com/pet/47378347-walterboro-south-carolina-black-mouth-cur-mix"
+  },
+  {
+    name: "Kiko",
+    breed: "American Staffordshire / Lab Mix",
+    ageMonths: 73,
+    ageDisplay: "6 yrs 1 mo",
+    size: "medium",
+    status: "available",
+    goodWithKids: false,
+    goodWithDogs: false,
+    goodWithCats: false,
+    bio: "Kiko is a calm, mellow soul who has been at the shelter long enough to deserve a standing ovation just for her patience. She's a mature, settled girl who doesn't need to be the center of attention — she just wants a comfortable spot to call her own and someone to share it with. If you've got a quiet home and a full heart, Kiko is ready to fill it.",
+    photo: "https://media.adoptapet.com/image/upload/f_auto,q_auto/1290299228",
+    profileUrl: "https://www.adoptapet.com/pet/47378314-walterboro-south-carolina-american-staffordshire-terrier-mix"
+  },
+  {
+    name: "Rosie",
+    breed: "Labrador Retriever Mix",
+    ageMonths: 74,
+    ageDisplay: "6 yrs 2 mos",
+    size: "medium",
+    status: "foster",
+    goodWithKids: false,
+    goodWithDogs: true,
+    goodWithCats: false,
+    bio: "Professional couch potato. Occasional zoomie queen. Full-time love bug. Rosie is a 6-year-old Lab mix who is happiest lounging around the house, preferably glued to your side or in your lap. Inside, she's an angel: fully potty trained, great on a leash, trustworthy loose in the house, knows sit, stay, no, and come. She's low energy and calm — the perfect companion for someone who wants a dog that's already 'finished.'",
+    photo: "https://media.adoptapet.com/image/upload/f_auto,q_auto/1290298807",
+    profileUrl: "https://www.adoptapet.com/pet/47378292-walterboro-south-carolina-labrador-retriever-mix"
+  }
+  ,{
+    name: "Grayson",
+    breed: "American Pit Bull Terrier / American Staffordshire Terrier Mix",
+    ageMonths: 24,
+    ageDisplay: "2 yrs",
+    size: "medium",
+    status: "foster",
+    goodWithKids: null,
+    goodWithDogs: true,
+    goodWithCats: true,
+    bio: "Grayson is a compact companion with a heart twice the size of his body. He is fully house-trained and crate-trained, sleeps through the night without issues, and loves lounging on couches. He is affectionate, chill, food-motivated, gentle, patient, and snuggly. He enjoys sunbathing, loves peanut butter treats, travels well in cars, and walks politely on leash. He is incredibly respectful of other dogs' boundaries and is feline-friendly.",
+    photo: "https://media.adoptapet.com/image/upload/f_auto,q_auto/1286556123",
+    profileUrl: "https://www.adoptapet.com/pet/47224186-walterboro-south-carolina-american-pit-bull-terrier-mix"
+  },
+  {
+    name: "Ramsey",
+    breed: "Border Collie Mix",
+    ageMonths: 3,
+    ageDisplay: "3 mos",
+    size: "medium",
+    status: "foster",
+    goodWithKids: true,
+    goodWithDogs: true,
+    goodWithCats: true,
+    bio: "If you're looking for a big boy with an even bigger heart, Ramsey is your guy. Despite being the largest of his four brothers, he's the quietest of the bunch. He has already mastered 'Sit' and 'Come,' and thrives on affection and verbal praise rather than treats. He enjoys sunshine and yard play, is crate trained, has never had an accident in his crate, and sleeps through the night without making a single peep. He is dog-friendly and kid-friendly and will offer you a gentle morning kiss to start your day.",
+    photo: "https://media.adoptapet.com/image/upload/f_auto,q_auto/1288281719",
+    profileUrl: "https://www.adoptapet.com/pet/47296478-walterboro-south-carolina-border-collie-mix"
+  },
+  {
+    name: "Journey",
+    breed: "Treeing Walker Coonhound / Foxhound Mix",
+    ageMonths: 28,
+    ageDisplay: "2 yrs 4 mos",
+    size: "large",
+    status: "foster",
+    goodWithKids: true,
+    goodWithDogs: true,
+    goodWithCats: true,
+    bio: "Journey is ready to find his true forever home! This laid back cuddle bug is the perfect companion for someone who wants to take leisurely walks, or just hang out in the back yard. He has his 'moments' of zoomies but basically slow and easy is his mode. He is not much of a social butterfly and enjoys a calm environment. Journey is crate trained and house trained and does well with other dogs. He is currently living with 2 dogs and a cat, making him a great addition to a home with canine and feline companions. He has also been around a small child and was a perfect gentleman. Comes with a free training package.",
+    photo: "https://media.adoptapet.com/image/upload/f_auto,q_auto/1288492672",
+    profileUrl: "https://www.adoptapet.com/pet/45472762-walterboro-south-carolina-treeing-walker-coonhound-mix"
+  },
+  {
+    name: "Rooster",
+    breed: "Treeing Walker Coonhound / Black and Tan Coonhound Mix",
+    ageMonths: 39,
+    ageDisplay: "3 yrs 3 mos",
+    size: "medium",
+    status: "foster",
+    goodWithKids: true,
+    goodWithDogs: true,
+    goodWithCats: true,
+    bio: "Rooster is a silly, happy hound with a heart as big as the South, and he's looking for his forever home. He is a friend to everyone — dogs, cats, kids, and every human he meets — and has a serious case of FOMO. He knows his basic commands and is eager to please. He is housetrained and doggy-door savvy but does not prefer crating. His ideal home would include other dogs, a fenced yard, and daily walks for enrichment. He will be your best co-pilot and constant companion.",
+    photo: "https://media.adoptapet.com/image/upload/f_auto,q_auto/1288289958",
+    profileUrl: "https://www.adoptapet.com/pet/45970198-walterboro-south-carolina-treeing-walker-coonhound-mix"
+  }
+  ,{
+    name:"Harry", breed:"American Pit Bull Terrier / Labrador Retriever Mix", ageMonths:16, ageDisplay:"1 yr 4 mos", size:"medium", status:"available",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:false,
+    bio:"Harry is a young fellow ready to find his new family — full of puppy energy. He enjoys fetch, walking, and playing with other dogs. On longer walks he settles down nicely while sniffing around. He may be too energetic for cat companions.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1262041327", profileUrl:"https://www.adoptapet.com/pet/46184864-walterboro-south-carolina-american-pit-bull-terrier-labrador-retriever-mix"
+  },{
+    name:"Gary", breed:"Labrador Retriever / Hound Mix", ageMonths:24, ageDisplay:"2 yrs", size:"medium", status:"foster",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null,
+    bio:"Professional Explorer and Part-Time Goofball. Gary has a gentle, sweet temperament and thrives in environments with yard access or long strolls. He loves sniffing out every corner of the world around him.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1285553957", profileUrl:"https://www.adoptapet.com/pet/46940666-walterboro-south-carolina-labrador-retriever-mix"
+  },{
+    name:"Flash", breed:"Basset Hound Mix", ageMonths:48, ageDisplay:"Adult", size:"medium", status:"foster",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null,
+    bio:"While his namesake might be the fastest man alive, this Flash is a simple man who truly understands the value of a slow-motion lifestyle. If you're looking for a dog to run a marathon with, keep walking — but if you're looking for a professional lounge-about, you've found your man. He operates on three speeds: Deep Sleep, Fine Dining, and Garden Patrol. A gentleman on the leash who prefers sniffari strolls over power walks.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1288287069", profileUrl:"https://www.adoptapet.com/pet/46978929-walterboro-south-carolina-basset-hound-mix"
+  },{
+    name:"Fern", breed:"American Staffordshire Terrier / Pit Bull Terrier Mix", ageMonths:40, ageDisplay:"3 yrs 4 mos", size:"medium", status:"available",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1288288574", profileUrl:"https://www.adoptapet.com/pet/46671434-walterboro-south-carolina-american-staffordshire-terrier-mix"
+  },{
+    name:"Arizona", breed:"American Pit Bull Terrier / American Staffordshire Terrier Mix", ageMonths:48, ageDisplay:"4 yrs", size:"medium", status:"available",
+    goodWithKids:null, goodWithDogs:null, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1288493899", profileUrl:"https://www.adoptapet.com/pet/47304865-walterboro-south-carolina-american-pit-bull-terrier-mix"
+  },{
+    name:"Bam Bam", breed:"Boxer / American Bulldog Mix", ageMonths:39, ageDisplay:"3 yrs 3 mos", size:"medium", status:"available",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1289055390", profileUrl:"https://www.adoptapet.com/pet/46184776-walterboro-south-carolina-boxer-american-bulldog-mix"
+  },{
+    name:"Snoopy", breed:"Treeing Walker Coonhound / Pit Bull Terrier Mix", ageMonths:9, ageDisplay:"9 mos", size:"medium", status:"available",
+    goodWithKids:null, goodWithDogs:null, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1290153548", profileUrl:"https://www.adoptapet.com/pet/47372641-walterboro-south-carolina-treeing-walker-coonhound-mix"
+  },{
+    name:"James", breed:"Australian Cattle Dog / Shepherd Mix", ageMonths:26, ageDisplay:"2 yrs 2 mos", size:"medium", status:"available",
+    goodWithKids:null, goodWithDogs:null, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1290152135", profileUrl:"https://www.adoptapet.com/pet/47372614-walterboro-south-carolina-australian-cattle-dog-shepherd-unknown-type-mix"
+  },{
+    name:"Blackberry", breed:"Plott Hound / Pit Bull Terrier Mix", ageMonths:25, ageDisplay:"2 yrs 1 mo", size:"medium", status:"foster",
+    goodWithKids:null, goodWithDogs:null, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1290150761", profileUrl:"https://www.adoptapet.com/pet/47372544-walterboro-south-carolina-plott-hound-mix"
+  },{
+    name:"Chasya", breed:"Black Mouth Cur / Pit Bull Terrier Mix", ageMonths:14, ageDisplay:"1 yr 2 mos", size:"medium", status:"foster",
+    goodWithKids:null, goodWithDogs:true, goodWithCats:null,
+    bio:"A professional-grade snuggler and excellent apartment dog. She's calm, quiet, and walks without pulling. She gently paws for continued petting once she trusts you. Good with other dogs. Best suited for homes with older children due to playful mouthiness when excited.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1290149760", profileUrl:"https://www.adoptapet.com/pet/47372505-walterboro-south-carolina-black-mouth-cur-american-pit-bull-terrier-mix"
+  },{
+    name:"Odin", breed:"Treeing Walker Coonhound / Black Mouth Cur Mix", ageMonths:26, ageDisplay:"2 yrs 2 mos", size:"medium", status:"foster",
+    goodWithKids:false, goodWithDogs:true, goodWithCats:false,
+    bio:"A resilient dog who recovered from a car accident a year ago and came out the other side stronger. Housebroken and crate trained with commands: sit, stay, come. Enjoys fetch, snuggling, and multi-hour naps. He's earned every one of them.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1288809965", profileUrl:"https://www.adoptapet.com/pet/45204856-walterboro-south-carolina-treeing-walker-coonhound-black-mouth-cur-mix"
+  },{
+    name:"Nash", breed:"Labrador Retriever / Pit Bull Terrier Mix", ageMonths:42, ageDisplay:"3 yrs 6 mos", size:"medium", status:"foster",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:false,
+    bio:"Loyal, playful, and full of heart. Nash is equally at home on the couch for morning coffee snuggles or out on a 5-mile trail. He loves backyard play and tummy rubs. Fully vetted, crate and house trained. He seeks a home without cats where he can be your loyal bestie.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1289531967", profileUrl:"https://www.adoptapet.com/pet/44941030-walterboro-south-carolina-labrador-retriever-mix"
+  },{
+    name:"Wolfy", breed:"American Pit Bull Terrier / American Staffordshire Terrier Mix", ageMonths:29, ageDisplay:"2 yrs 5 mos", size:"medium", status:"available",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1288290196", profileUrl:"https://www.adoptapet.com/pet/46671114-walterboro-south-carolina-american-pit-bull-terrier-american-staffordshire-terrier-mix"
+  },{
+    name:"Rocky", breed:"American Pit Bull Terrier / Bulldog Mix", ageMonths:51, ageDisplay:"4 yrs 3 mos", size:"medium", status:"available",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null,
+    bio:"Rocky is a gentle sweetheart with a soft soul and a big heart. He is wonderful with kids and other dogs. He shows initial shyness but becomes deeply affectionate once comfortable, enjoying gentle pets, cozy naps, and quiet moments.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1288491710", profileUrl:"https://www.adoptapet.com/pet/46185064-walterboro-south-carolina-american-pit-bull-terrier-mix"
+  },{
+    name:"Rascal", breed:"American Pit Bull Terrier / American Staffordshire Terrier Mix", ageMonths:50, ageDisplay:"4 yrs 2 mos", size:"medium", status:"available",
+    goodWithKids:null, goodWithDogs:null, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1288611200", profileUrl:"https://www.adoptapet.com/pet/47309021-walterboro-south-carolina-american-pit-bull-terrier-american-staffordshire-terrier-mix"
+  },{
+    name:"Pumba", breed:"Labrador Retriever / Mastiff Mix", ageMonths:38, ageDisplay:"3 yrs 2 mos", size:"large", status:"available",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1288490946", profileUrl:"https://www.adoptapet.com/pet/46671288-walterboro-south-carolina-labrador-retriever-mix"
+  },{
+    name:"Montana", breed:"German Shepherd / Husky Mix", ageMonths:37, ageDisplay:"3 yrs 1 mo", size:"large", status:"available",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1286708213", profileUrl:"https://www.adoptapet.com/pet/46940471-walterboro-south-carolina-german-shepherd-dog-mix"
+  },{
+    name:"Mark", breed:"Labrador Retriever / Hound Mix", ageMonths:64, ageDisplay:"5 yrs 4 mos", size:"medium", status:"available",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1286769526", profileUrl:"https://www.adoptapet.com/pet/46671309-walterboro-south-carolina-labrador-retriever-mix"
+  },{
+    name:"Lorelai", breed:"American Pit Bull Terrier / Terrier Mix", ageMonths:62, ageDisplay:"5 yrs 2 mos", size:"medium", status:"available",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1288289059", profileUrl:"https://www.adoptapet.com/pet/46671279-walterboro-south-carolina-american-pit-bull-terrier-mix"
+  },{
+    name:"Hopper", breed:"Treeing Walker Coonhound / Foxhound Mix", ageMonths:37, ageDisplay:"3 yrs 1 mo", size:"medium", status:"available",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1286702201", profileUrl:"https://www.adoptapet.com/pet/46940757-walterboro-south-carolina-treeing-walker-coonhound-foxhound-mix"
+  },{
+    name:"Finn", breed:"American Pit Bull Terrier / American Staffordshire Terrier Mix", ageMonths:38, ageDisplay:"3 yrs 2 mos", size:"medium", status:"available",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1286785155", profileUrl:"https://www.adoptapet.com/pet/46671422-walterboro-south-carolina-american-pit-bull-terrier-american-staffordshire-terrier-mix"
+  },{
+    name:"Feta", breed:"Bull Terrier / Carolina Dog Mix", ageMonths:64, ageDisplay:"5 yrs 4 mos", size:"medium", status:"available",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1288492084", profileUrl:"https://www.adoptapet.com/pet/45764028-walterboro-south-carolina-bull-terrier-mix"
+  },{
+    name:"Elmer", breed:"American Pit Bull Terrier / American Staffordshire Terrier Mix", ageMonths:60, ageDisplay:"5 yrs", size:"medium", status:"available",
+    goodWithKids:null, goodWithDogs:null, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1288500246", profileUrl:"https://www.adoptapet.com/pet/47305141-walterboro-south-carolina-american-pit-bull-terrier-mix"
+  },{
+    name:"Deeno", breed:"Weimaraner / Labrador Retriever Mix", ageMonths:51, ageDisplay:"4 yrs 3 mos", size:"large", status:"available",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null,
+    bio:"Deeno is a lovable goofball with a heart of gold! This Weimaraner/Lab mix is curious, playful, and full of personality. He loves exploring, playing with toys, and showing off his silly side — his antics are guaranteed to make you smile. Great with kids and other dogs, ideal for an active, loving family.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1288491149", profileUrl:"https://www.adoptapet.com/pet/46184787-walterboro-south-carolina-weimaraner-mix"
+  },{
+    name:"Coby", breed:"American Staffordshire Terrier / Pit Bull Terrier Mix", ageMonths:37, ageDisplay:"3 yrs 1 mo", size:"medium", status:"available",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1286784634", profileUrl:"https://www.adoptapet.com/pet/46671179-walterboro-south-carolina-american-staffordshire-terrier-mix"
+  },{
+    name:"Bodhi", breed:"Labrador Retriever Mix", ageMonths:48, ageDisplay:"4 yrs", size:"large", status:"available",
+    goodWithKids:null, goodWithDogs:null, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1288499479", profileUrl:"https://www.adoptapet.com/pet/47305108-walterboro-south-carolina-labrador-retriever-mix"
+  },{
+    name:"Scooby-Dee", breed:"American Pit Bull Terrier Mix", ageMonths:40, ageDisplay:"3 yrs 4 mos", size:"medium", status:"available",
+    goodWithKids:true, goodWithDogs:false, goodWithCats:false,
+    bio:"An active, loving personality who craves human companionship. Scooby-Dee arrived as a stray and has blossomed into a trainable, energetic dog. Not suited for cat homes and selective with other dogs, but absolutely devoted to her people. She needs a patient owner willing to provide leash training and adventure.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1289055206", profileUrl:"https://www.adoptapet.com/pet/42618024-walterboro-american-pit-bull-terrier-mix"
+  },{
+    name:"Lola", breed:"American Bulldog / American Staffordshire Terrier Mix", ageMonths:40, ageDisplay:"3 yrs 4 mos", size:"medium", status:"foster",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:false,
+    bio:"A literal ball of joy who excels at training — she knows Sit, Down, Leave It, and Come. Lola has energy to spare and needs an active household that values her spirited nature and can keep the momentum going.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1289052264", profileUrl:"https://www.adoptapet.com/pet/46671461-walterboro-south-carolina-american-bulldog-american-staffordshire-terrier-mix"
+  },{
+    name:"Lovey", breed:"American Staffordshire Terrier / American Bulldog Mix", ageMonths:63, ageDisplay:"5 yrs 3 mos", size:"medium", status:"foster",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:false,
+    bio:"Lovey is sweet and affectionate — a master of the sunshine nap who loves stretching out on an outdoor bed. Fully crate and potty trained, knows Sit, Come, and Leave It, and plays well with other dogs. She needs a cat-free home where she can just be loved.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1289052100", profileUrl:"https://www.adoptapet.com/pet/46671469-walterboro-south-carolina-american-staffordshire-terrier-mix"
+  },{
+    name:"Ranger", breed:"American Pit Bull Terrier / American Staffordshire Terrier Mix", ageMonths:39, ageDisplay:"3 yrs 3 mos", size:"medium", status:"available",
+    goodWithKids:null, goodWithDogs:null, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1288610936", profileUrl:"https://www.adoptapet.com/pet/47309009-walterboro-south-carolina-american-pit-bull-terrier-american-staffordshire-terrier-mix"
+  },{
+    name:"Lida", breed:"American Pit Bull Terrier / American Staffordshire Terrier Mix", ageMonths:36, ageDisplay:"3 yrs", size:"medium", status:"available",
+    goodWithKids:null, goodWithDogs:null, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1288500641", profileUrl:"https://www.adoptapet.com/pet/47305157-walterboro-south-carolina-american-pit-bull-terrier-mix"
+  },{
+    name:"Royal", breed:"American Pit Bull Terrier / American Staffordshire Terrier Mix", ageMonths:40, ageDisplay:"3 yrs 4 mos", size:"medium", status:"foster",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null,
+    bio:"Gentle, loving, and calm — Royal is a well-mannered girl indoors who thrives as a loyal companion. She walks well on leash, is apartment-suitable, and loves being close to her humans. Best with calm dogs after slow introductions.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1288485125", profileUrl:"https://www.adoptapet.com/pet/45764080-walterboro-south-carolina-american-pit-bull-terrier-american-staffordshire-terrier-mix"
+  },{
+    name:"Chucky", breed:"Beagle / American Bulldog Mix", ageMonths:59, ageDisplay:"4 yrs 11 mos", size:"medium", status:"foster",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null,
+    bio:"Chucky spent 11 months at the shelter and is now thriving in a foster home. Sweet, smart, loyal, and very playful — he's all heart. He enjoys long walks for sniffing and exploration, brief play sessions, and well-earned naps. Active families would be his ideal match.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1285553908", profileUrl:"https://www.adoptapet.com/pet/42938868-walterboro-south-carolina-beagle-mix"
+  },{
+    name:"Maye", breed:"Labrador Retriever / Pit Bull Terrier Mix", ageMonths:2, ageDisplay:"2 mos", size:"medium", status:"foster",
+    goodWithKids:true, goodWithDogs:null, goodWithCats:true,
+    bio:"Maye is the thoughtful heart of the litter — a soft-spoken, chill puppy who prefers to take it all in before jumping into the action. She's happiest observing the world and quietly cheering on those around her. Don't let her calm demeanor fool you — she's full of love. Kid-friendly, cat-friendly, and a total snuggle bug who makes everything feel a little calmer and warmer.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1288302838", profileUrl:"https://www.adoptapet.com/pet/47063977-walterboro-south-carolina-labrador-retriever-mix"
+  },{
+    name:"Rizzo", breed:"Border Collie Mix", ageMonths:3, ageDisplay:"3 mos", size:"medium", status:"foster",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:true,
+    bio:"The perfect blend of focused worker and world-class snuggler. Rizzo has strong command mastery and excellent social skills for a puppy her age — a natural student who is eager to please and great with everyone she meets.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1288287228", profileUrl:"https://www.adoptapet.com/pet/47296535-walterboro-south-carolina-border-collie-mix"
+  },{
+    name:"Miracle", breed:"Border Collie Mix", ageMonths:3, ageDisplay:"3 mos", size:"medium", status:"foster",
+    goodWithKids:null, goodWithDogs:null, goodWithCats:null,
+    bio:"Sweet, energetic puppy already crate trained and nearly housetrained. A natural student who is eager to please, curious about the world, and loves belly rubs after playtime. Already living up to her name.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1288281254", profileUrl:"https://www.adoptapet.com/pet/47296453-walterboro-south-carolina-border-collie-mix"
+  },{
+    name:"Coast", breed:"Treeing Walker Coonhound / Foxhound Mix", ageMonths:24, ageDisplay:"2 yrs", size:"medium", status:"foster",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null,
+    bio:"Gentle, sweet-natured with a sensitive soul. Initially shy, Coast becomes deeply affectionate when comfortable — showing trust through soft, cat-like rubbing against his people. He's sensitive to loud noises and thrives in calm environments. Loves belly rubs, car rides, and long walks.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1286783771", profileUrl:"https://www.adoptapet.com/pet/46940422-walterboro-south-carolina-treeing-walker-coonhound-mix"
+  },{
+    name:"Luca", breed:"Australian Cattle Dog Mix", ageMonths:27, ageDisplay:"2 yrs 3 mos", size:"medium", status:"foster",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null,
+    bio:"Luca is a smart, loyal, and driven Australian Cattle Dog — fully house trained with a gentle, patient temperament. Gets along great with people and kids. His favorite activity is playing soccer and fetching. He needs an experienced, active owner who understands heelers and can provide daily physical and mental stimulation.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1286557699", profileUrl:"https://www.adoptapet.com/pet/45969286-walterboro-south-carolina-australian-cattle-dog-mix"
+  },{
+    name:"Nana", breed:"American Pit Bull Terrier / American Staffordshire Terrier Mix", ageMonths:38, ageDisplay:"3 yrs 2 mos", size:"medium", status:"foster",
+    goodWithKids:null, goodWithDogs:true, goodWithCats:null,
+    bio:"A sensitive, toy-loving girl who needs patient adopters. Nana thrives with another canine companion and is fully housetrained. Initially shy, she blossoms beautifully after her adjustment period and becomes a playful, loving companion.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1286768003", profileUrl:"https://www.adoptapet.com/pet/46671364-walterboro-south-carolina-american-pit-bull-terrier-mix"
+  },{
+    name:"Zeus", breed:"German Shepherd Mix", ageMonths:34, ageDisplay:"2 yrs 10 mos", size:"large", status:"foster",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:false,
+    bio:"This German Shepherd is the biggest teddy bear. He's kid-friendly, dog-friendly, super chill, and fully convinced he belongs in your lap. Cuddles are his love language. Recently neutered and doing great. Would do best in a cat-free home.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1285599541", profileUrl:"https://www.adoptapet.com/pet/47184746-walterboro-south-carolina-german-shepherd-dog-mix"
+  },{
+    name:"Nora", breed:"American Bulldog / American Staffordshire Terrier Mix", ageMonths:51, ageDisplay:"4 yrs 3 mos", size:"medium", status:"available",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1286712282", profileUrl:"https://www.adoptapet.com/pet/46671379-walterboro-south-carolina-american-bulldog-mix"
+  },{
+    name:"Lloyd", breed:"Shepherd / Terrier Mix", ageMonths:73, ageDisplay:"6 yrs 1 mo", size:"medium", status:"foster",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null,
+    bio:"Affectionate, house trained, crate trained, and eager to please. Lloyd is a quick learner with solid basic commands and good leash manners. Easygoing with a gentle temperament — a great fit for first-time owners or families looking for a calm, settled companion.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1286556678", profileUrl:"https://www.adoptapet.com/pet/43830374-walterboro-south-carolina-shepherd-unknown-type-mix"
+  },{
+    name:"Lucy", breed:"American Pit Bull Terrier / American Staffordshire Terrier Mix", ageMonths:29, ageDisplay:"2 yrs 5 mos", size:"medium", status:"foster",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:true,
+    bio:"Lucy is happy by nature. She wakes up every day with a wagging tail and zero drama. She is the ultimate low-maintenance companion — good with kids, dogs, and cats, and just genuinely grateful to be here.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1285558407", profileUrl:"https://www.adoptapet.com/pet/45345580-walterboro-south-carolina-american-pit-bull-terrier-mix"
+  },{
+    name:"Woodstock", breed:"American Staffordshire Terrier / Pit Bull Terrier Mix", ageMonths:34, ageDisplay:"2 yrs 10 mos", size:"large", status:"foster",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:null,
+    bio:"Called a 'land seal' by his foster family for his velvety sweetness and constant happy smile. Woodstock is independent, enjoys his favorite toy (his binky), walks well on leash, is fully house-trained, and sleeps in his crate at night. A low-maintenance companion through and through.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1286041627", profileUrl:"https://www.adoptapet.com/pet/44475813-walterboro-south-carolina-american-staffordshire-terrier-american-pit-bull-terrier-mix"
+  },{
+    name:"Randy", breed:"Labrador Retriever / Hound Mix", ageMonths:51, ageDisplay:"4 yrs 3 mos", size:"medium", status:"foster",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:true, bio:"",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1285599291", profileUrl:"https://www.adoptapet.com/pet/46671301-walterboro-south-carolina-labrador-retriever-mix"
+  },{
+    name:"Grasshopper", breed:"American Pit Bull Terrier Mix", ageMonths:29, ageDisplay:"2 yrs 5 mos", size:"medium", status:"foster",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:true,
+    bio:"A sweet lovebug with bursts of playful energy. Crate trained, walks well on leash, and learning new commands every day. Gentle with kids and cat-friendly. He can be a little vocal when he's excited, but that's just how he tells you he loves you.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1285560968", profileUrl:"https://www.adoptapet.com/pet/44937100-walterboro-south-carolina-american-pit-bull-terrier-mix"
+  },{
+    name:"Artemis", breed:"American Staffordshire Terrier / American Bulldog Mix", ageMonths:64, ageDisplay:"5 yrs 4 mos", size:"large", status:"foster",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:true,
+    bio:"Artemis is the kind of dog that leaves paw prints on your heart. Dog, kid, and cat friendly, this sweetheart once knew the comfort of a loving home and is back at the shelter through no fault of her own. She is gentle, loyal, and deeply loving — ready to do it all again with the right family.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1285560165", profileUrl:"https://www.adoptapet.com/pet/45763878-walterboro-south-carolina-american-staffordshire-terrier-mix"
+  },{
+    name:"Jovi", breed:"Shepherd Mix", ageMonths:38, ageDisplay:"3 yrs 2 mos", size:"medium", status:"foster",
+    goodWithKids:true, goodWithDogs:true, goodWithCats:true,
+    bio:"A sweet and snuggly shepherd who is fully house-trained, walks beautifully on leash, and loves belly rubs and nose kisses. She prefers older children and takes a little time warming up to men — but once she does, she's yours forever.",
+    photo:"https://media.adoptapet.com/image/upload/f_auto,q_auto/1285559335", profileUrl:"https://www.adoptapet.com/pet/45968028-walterboro-south-carolina-shepherd-unknown-type-mix"
+  }
+  /*
+   ── ADD MORE DOGS ──────────────────────────────────────
+   Copy a block above, paste here (add a comma after the
+   prior entry's closing brace), fill in the fields.
+   ──────────────────────────────────────────────────────
+  */
+];
+
+/* ── Helpers ──────────────────────────────────────── */
+const ageGroup = d => {
+  if (d.ageMonths < 12)  return "puppy";
+  if (d.ageMonths < 36)  return "young";
+  if (d.ageMonths < 84)  return "adult";
+  return "senior";
+};
+
+const STATUS_LABEL = { available: "Available", foster: "In Foster", fosterAdopt: "Foster to Adopt" };
+const STATUS_CLASS  = { available: "s-available", foster: "s-foster", fosterAdopt: "s-fosterAdopt" };
+const SIZE_LABEL    = { small: "Small", medium: "Medium", large: "Large", xlarge: "X-Large" };
+
+function buildCard(dog, inScrollRow) {
+  const ag  = ageGroup(dog);
+  const a   = document.createElement("a");
+  a.className    = "dog-card";
+  a.href         = dog.profileUrl || "#";
+  a.target       = "_blank";
+  a.rel          = "noopener";
+  a.dataset.kids = dog.goodWithKids  ? "true" : "false";
+  a.dataset.dogs = dog.goodWithDogs  ? "true" : "false";
+  a.dataset.cats = dog.goodWithCats  ? "true" : "false";
+  a.dataset.size = dog.size;
+  a.dataset.age  = ag;
+
+  const tags = [];
+  if (dog.goodWithKids) tags.push(`<span class="tag t-kids">👧 Kids</span>`);
+  if (dog.goodWithDogs) tags.push(`<span class="tag t-dogs">🐕 Dogs</span>`);
+  if (dog.goodWithCats) tags.push(`<span class="tag t-cats">🐱 Cats</span>`);
+  if (ag === "puppy")   tags.push(`<span class="tag t-puppy">🐣 Puppy</span>`);
+  if (ag === "senior")  tags.push(`<span class="tag t-senior">🍂 Senior</span>`);
+
+  const photoHtml = dog.photo
+    ? `<img src="${dog.photo}" alt="${dog.name}" loading="lazy"
+           onerror="this.parentElement.innerHTML='<div class=\\'no-photo\\'>🐶</div>'">`
+    : `<div class="no-photo">🐶</div>`;
+
+  a.innerHTML = `
+    <div class="card-photo">
+      ${photoHtml}
+      <span class="status-badge ${STATUS_CLASS[dog.status]}">${STATUS_LABEL[dog.status]}</span>
+    </div>
+    <div class="card-body">
+      <div class="card-name">${dog.name}</div>
+      <div class="card-breed">${dog.breed}</div>
+      <div class="card-meta">${dog.ageDisplay} · ${SIZE_LABEL[dog.size] || dog.size}</div>
+      ${dog.bio ? `<div class="card-bio">${dog.bio}</div>` : ""}
+      ${tags.length ? `<div class="card-tags">${tags.join("")}</div>` : ""}
+    </div>
+    <div class="card-footer">
+      <span class="card-size-age">${SIZE_LABEL[dog.size] || dog.size} · ${dog.ageDisplay}</span>
+      <span class="meet-btn">Meet Me →</span>
+    </div>
+  `;
+  return a;
+}
+
+/* ── Collections Definition ───────────────────────── */
+const COLLECTIONS = [
+  {
+    emoji: "🏠",
+    title: "Your Loyal Shadow",
+    desc: "Dogs who choose a person and never let them go",
+    filter: d => ["Gladys","Tramp","Rosie"].includes(d.name)
+  },
+  {
+    emoji: "🦋",
+    title: "Everybody's Best Friend",
+    desc: "Life is short — why not love every dog, cat, and kid you meet?",
+    filter: d => d.goodWithDogs || d.goodWithCats || d.goodWithKids
+  },
+  {
+    emoji: "👨‍👩‍👧",
+    title: "The Family Package",
+    desc: "Tested and approved by the toughest critics: kids",
+    filter: d => d.goodWithKids === true
+  },
+  {
+    emoji: "🛋️",
+    title: "Netflix & Couch Required",
+    desc: "They've mastered the art of doing absolutely nothing, beautifully",
+    filter: d => ["Rosie","Esther","Kiko"].includes(d.name)
+  },
+  {
+    emoji: "🐣",
+    title: "Still Figuring It All Out",
+    desc: "Young souls with whole lives ahead of them — and yours to share",
+    filter: d => ageGroup(d) === "puppy" || d.ageMonths <= 18
+  },
+  {
+    emoji: "💪",
+    title: "Built Different",
+    desc: "They've been through it. Now they just want to love someone",
+    filter: d => ["DG","Rosie","Boomer"].includes(d.name)
+  },
+  {
+    emoji: "🐕",
+    title: "Meet Everyone",
+    desc: "All the dogs at Colleton County Animal Shelter",
+    filter: () => true
+  }
+];
+
+/* ── Build Browse View ────────────────────────────── */
+function buildBrowse() {
+  const container = document.getElementById("browse-view");
+  container.innerHTML = "";
+
+  COLLECTIONS.forEach((col, ci) => {
+    const dogs = DOGS.filter(col.filter);
+    if (!dogs.length) return;
+
+    const section = document.createElement("div");
+    section.className = "collection";
+
+    // Header
+    const header = document.createElement("div");
+    header.className = "collection-header";
+    header.innerHTML = `
+      <span class="collection-emoji">${col.emoji}</span>
+      <div>
+        <div class="collection-title">${col.title}</div>
+        <div class="collection-desc">${col.desc}</div>
+      </div>
+      <span class="collection-count">${dogs.length} dog${dogs.length !== 1 ? "s" : ""}</span>
+    `;
+    section.appendChild(header);
+
+    // Scroll wrapper
+    const wrapper = document.createElement("div");
+    wrapper.className = "scroll-wrapper";
+
+    const leftBtn = document.createElement("button");
+    leftBtn.className = "scroll-arrow left";
+    leftBtn.innerHTML = "‹";
+    leftBtn.setAttribute("aria-label", "Scroll left");
+
+    const rightBtn = document.createElement("button");
+    rightBtn.className = "scroll-arrow right";
+    rightBtn.innerHTML = "›";
+    rightBtn.setAttribute("aria-label", "Scroll right");
+
+    const row = document.createElement("div");
+    row.className = "scroll-row";
+
+    dogs.forEach(dog => row.appendChild(buildCard(dog, true)));
+
+    // Arrow logic
+    const STEP = 286; // card width + gap
+    leftBtn.addEventListener("click", () => { row.scrollBy({ left: -STEP * 2, behavior: "smooth" }); });
+    rightBtn.addEventListener("click", () => { row.scrollBy({ left:  STEP * 2, behavior: "smooth" }); });
+
+    // Hide left arrow initially
+    const updateArrows = () => {
+      leftBtn.disabled  = row.scrollLeft <= 4;
+      rightBtn.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+    };
+    row.addEventListener("scroll", updateArrows);
+    setTimeout(updateArrows, 100);
+
+    wrapper.appendChild(leftBtn);
+    wrapper.appendChild(row);
+    wrapper.appendChild(rightBtn);
+    section.appendChild(wrapper);
+
+    if (ci < COLLECTIONS.length - 1) {
+      const hr = document.createElement("hr");
+      hr.className = "section-divider";
+      hr.style.marginTop = "0";
+      // added after section, not inside
+      container.appendChild(section);
+      container.appendChild(hr);
+      return;
+    }
+    container.appendChild(section);
+  });
+}
+
+/* ── Build Filter Grid ────────────────────────────── */
+function buildFilterGrid() {
+  const grid = document.getElementById("filter-grid");
+  DOGS.forEach(dog => {
+    const card = buildCard(dog, false);
+    grid.appendChild(card);
+  });
+}
+
+/* ── Active Filters ───────────────────────────────── */
+const activeFilters = new Set();
+
+function applyFilters() {
+  const cards = document.querySelectorAll("#filter-grid .dog-card");
+  let visible = 0;
+
+  cards.forEach(card => {
+    let pass = true;
+    if (activeFilters.has("kids")   && card.dataset.kids !== "true")   pass = false;
+    if (activeFilters.has("dogs")   && card.dataset.dogs !== "true")   pass = false;
+    if (activeFilters.has("cats")   && card.dataset.cats !== "true")   pass = false;
+    if (activeFilters.has("small")  && card.dataset.size !== "small")  pass = false;
+    if (activeFilters.has("medium") && card.dataset.size !== "medium") pass = false;
+    if (activeFilters.has("large")  && card.dataset.size !== "large" && card.dataset.size !== "xlarge") pass = false;
+    if (activeFilters.has("puppy")  && card.dataset.age !== "puppy")  pass = false;
+    if (activeFilters.has("young")  && card.dataset.age !== "young")  pass = false;
+    if (activeFilters.has("adult")  && card.dataset.age !== "adult")  pass = false;
+    if (activeFilters.has("senior") && card.dataset.age !== "senior") pass = false;
+
+    card.classList.toggle("card-hidden", !pass);
+    if (pass) visible++;
+  });
+
+  document.getElementById("results-count").textContent =
+    activeFilters.size === 0 ? `${DOGS.length} dogs` : `${visible} of ${DOGS.length} dogs`;
+  document.getElementById("no-results").classList.toggle("visible", visible === 0 && activeFilters.size > 0);
+}
+
+/* ── Filter Button Clicks ─────────────────────────── */
+document.querySelectorAll(".f-btn[data-filter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const f = btn.dataset.filter;
+
+    if (f === "clear") {
+      activeFilters.clear();
+      document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+      showBrowse();
+      return;
+    }
+
+    btn.classList.toggle("active");
+    if (activeFilters.has(f)) { activeFilters.delete(f); }
+    else                      { activeFilters.add(f); }
+
+    if (activeFilters.size > 0) showAll();
+    else showBrowse();
+
+    applyFilters();
+  });
+});
+
+/* ── View Toggle ──────────────────────────────────── */
+const browseView = document.getElementById("browse-view");
+const filterView = document.getElementById("filter-view");
+const btnBrowse  = document.getElementById("btn-browse");
+const btnAll     = document.getElementById("btn-all");
+
+function showBrowse() {
+  browseView.classList.remove("hidden");
+  filterView.classList.remove("active");
+  btnBrowse.classList.add("active");
+  btnAll.classList.remove("active");
+  document.getElementById("results-count").textContent = `${DOGS.length} dogs`;
+}
+function showAll() {
+  browseView.classList.add("hidden");
+  filterView.classList.add("active");
+  btnAll.classList.add("active");
+  btnBrowse.classList.remove("active");
+}
+
+btnBrowse.addEventListener("click", () => {
+  activeFilters.clear();
+  document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+  showBrowse();
+});
+btnAll.addEventListener("click", () => { showAll(); applyFilters(); });
+
+/* ════════════════════════════════════════════════════
+   SMART MATCH
+   Trait scores (1–5) for each dog:
+     energy       1=couch potato → 5=needs daily runs
+     calm         1=bouncy/jumpy → 5=deeply mellow
+     bonding      1=independent  → 5=your shadow
+     trainable    1=stubborn     → 5=very easy
+     kidFriendly  scored from what we know
+     dogFriendly  scored from what we know
+     catFriendly  scored from what we know
+     apartmentOk  1=needs space  → 5=perfect for small homes
+     needsPatience 1=easy        → 5=patient owner needed
+════════════════════════════════════════════════════ */
+const TRAITS = {
+  "Gladys":  { energy:2, calm:4, bonding:5, trainable:3, kidFriendly:1, dogFriendly:4, catFriendly:1, apartmentOk:4, needsPatience:3 },
+  "Esther":  { energy:1, calm:5, bonding:4, trainable:4, kidFriendly:1, dogFriendly:4, catFriendly:1, apartmentOk:5, needsPatience:2 },
+  "DG":      { energy:5, calm:2, bonding:5, trainable:4, kidFriendly:2, dogFriendly:5, catFriendly:1, apartmentOk:3, needsPatience:2 },
+  "Bentley": { energy:3, calm:3, bonding:4, trainable:3, kidFriendly:5, dogFriendly:5, catFriendly:1, apartmentOk:2, needsPatience:2 },
+  "Tramp":   { energy:3, calm:3, bonding:5, trainable:5, kidFriendly:5, dogFriendly:5, catFriendly:5, apartmentOk:4, needsPatience:1 },
+  "Boomer":  { energy:3, calm:3, bonding:3, trainable:3, kidFriendly:2, dogFriendly:2, catFriendly:2, apartmentOk:3, needsPatience:3 },
+  "Justine": { energy:3, calm:3, bonding:4, trainable:3, kidFriendly:2, dogFriendly:2, catFriendly:2, apartmentOk:3, needsPatience:3 },
+  "Kiko":    { energy:1, calm:5, bonding:3, trainable:3, kidFriendly:2, dogFriendly:2, catFriendly:2, apartmentOk:4, needsPatience:1 },
+  "Rosie":   { energy:1, calm:5, bonding:5, trainable:5, kidFriendly:2, dogFriendly:3, catFriendly:2, apartmentOk:5, needsPatience:1 },
+  "Grayson": { energy:2, calm:4, bonding:4, trainable:4, kidFriendly:3, dogFriendly:5, catFriendly:5, apartmentOk:4, needsPatience:1 },
+  "Ramsey":  { energy:4, calm:3, bonding:4, trainable:5, kidFriendly:5, dogFriendly:5, catFriendly:5, apartmentOk:3, needsPatience:1 },
+  "Journey": { energy:2, calm:5, bonding:4, trainable:4, kidFriendly:5, dogFriendly:5, catFriendly:5, apartmentOk:3, needsPatience:1 },
+  "Rooster":     { energy:3, calm:3, bonding:5, trainable:4, kidFriendly:5, dogFriendly:5, catFriendly:5, apartmentOk:3, needsPatience:1 },
+  "Harry":       { energy:4, calm:2, bonding:3, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:1, apartmentOk:3, needsPatience:2 },
+  "Gary":        { energy:3, calm:3, bonding:4, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:3, needsPatience:2 },
+  "Flash":       { energy:1, calm:5, bonding:3, trainable:2, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:4, needsPatience:3 },
+  "Fern":        { energy:3, calm:3, bonding:3, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:3, needsPatience:2 },
+  "Arizona":     { energy:3, calm:3, bonding:3, trainable:3, kidFriendly:2, dogFriendly:2, catFriendly:2, apartmentOk:3, needsPatience:3 },
+  "Bam Bam":     { energy:4, calm:2, bonding:3, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:3, needsPatience:2 },
+  "Snoopy":      { energy:4, calm:2, bonding:3, trainable:2, kidFriendly:2, dogFriendly:2, catFriendly:2, apartmentOk:3, needsPatience:2 },
+  "James":       { energy:4, calm:2, bonding:3, trainable:4, kidFriendly:2, dogFriendly:2, catFriendly:2, apartmentOk:3, needsPatience:2 },
+  "Blackberry":  { energy:3, calm:3, bonding:3, trainable:3, kidFriendly:2, dogFriendly:2, catFriendly:2, apartmentOk:3, needsPatience:3 },
+  "Chasya":      { energy:2, calm:4, bonding:4, trainable:3, kidFriendly:2, dogFriendly:4, catFriendly:2, apartmentOk:5, needsPatience:2 },
+  "Odin":        { energy:3, calm:3, bonding:4, trainable:4, kidFriendly:1, dogFriendly:4, catFriendly:1, apartmentOk:3, needsPatience:2 },
+  "Nash":        { energy:4, calm:3, bonding:5, trainable:4, kidFriendly:4, dogFriendly:4, catFriendly:1, apartmentOk:3, needsPatience:1 },
+  "Wolfy":       { energy:3, calm:3, bonding:3, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:3, needsPatience:2 },
+  "Rocky":       { energy:2, calm:4, bonding:4, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:4, needsPatience:2 },
+  "Rascal":      { energy:3, calm:3, bonding:3, trainable:3, kidFriendly:2, dogFriendly:2, catFriendly:2, apartmentOk:3, needsPatience:3 },
+  "Pumba":       { energy:3, calm:3, bonding:3, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:2, needsPatience:2 },
+  "Montana":     { energy:4, calm:2, bonding:3, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:2, needsPatience:2 },
+  "Mark":        { energy:2, calm:4, bonding:3, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:3, needsPatience:2 },
+  "Lorelai":     { energy:2, calm:4, bonding:3, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:3, needsPatience:2 },
+  "Hopper":      { energy:3, calm:3, bonding:3, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:3, needsPatience:2 },
+  "Finn":        { energy:3, calm:3, bonding:3, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:3, needsPatience:2 },
+  "Feta":        { energy:2, calm:4, bonding:3, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:3, needsPatience:2 },
+  "Elmer":       { energy:2, calm:4, bonding:3, trainable:3, kidFriendly:2, dogFriendly:2, catFriendly:2, apartmentOk:3, needsPatience:2 },
+  "Deeno":       { energy:4, calm:2, bonding:4, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:2, needsPatience:2 },
+  "Coby":        { energy:3, calm:3, bonding:3, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:3, needsPatience:2 },
+  "Bodhi":       { energy:3, calm:3, bonding:3, trainable:3, kidFriendly:2, dogFriendly:2, catFriendly:2, apartmentOk:2, needsPatience:3 },
+  "Scooby-Dee":  { energy:4, calm:2, bonding:4, trainable:3, kidFriendly:4, dogFriendly:1, catFriendly:1, apartmentOk:2, needsPatience:3 },
+  "Lola":        { energy:5, calm:1, bonding:4, trainable:5, kidFriendly:4, dogFriendly:4, catFriendly:1, apartmentOk:2, needsPatience:2 },
+  "Lovey":       { energy:2, calm:4, bonding:4, trainable:4, kidFriendly:4, dogFriendly:4, catFriendly:1, apartmentOk:3, needsPatience:1 },
+  "Ranger":      { energy:3, calm:3, bonding:3, trainable:3, kidFriendly:2, dogFriendly:2, catFriendly:2, apartmentOk:3, needsPatience:3 },
+  "Lida":        { energy:3, calm:3, bonding:3, trainable:3, kidFriendly:2, dogFriendly:2, catFriendly:2, apartmentOk:3, needsPatience:3 },
+  "Royal":       { energy:2, calm:4, bonding:5, trainable:4, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:5, needsPatience:1 },
+  "Chucky":      { energy:3, calm:3, bonding:4, trainable:4, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:3, needsPatience:1 },
+  "Maye":        { energy:2, calm:4, bonding:4, trainable:3, kidFriendly:4, dogFriendly:2, catFriendly:5, apartmentOk:4, needsPatience:1 },
+  "Rizzo":       { energy:4, calm:2, bonding:4, trainable:5, kidFriendly:4, dogFriendly:5, catFriendly:5, apartmentOk:3, needsPatience:1 },
+  "Miracle":     { energy:4, calm:2, bonding:3, trainable:4, kidFriendly:2, dogFriendly:2, catFriendly:2, apartmentOk:3, needsPatience:1 },
+  "Coast":       { energy:2, calm:4, bonding:4, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:3, needsPatience:2 },
+  "Luca":        { energy:5, calm:1, bonding:3, trainable:5, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:2, needsPatience:3 },
+  "Nana":        { energy:2, calm:3, bonding:4, trainable:3, kidFriendly:2, dogFriendly:4, catFriendly:2, apartmentOk:3, needsPatience:3 },
+  "Zeus":        { energy:2, calm:4, bonding:5, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:1, apartmentOk:2, needsPatience:1 },
+  "Nora":        { energy:3, calm:3, bonding:3, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:3, needsPatience:2 },
+  "Lloyd":       { energy:2, calm:4, bonding:4, trainable:5, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:4, needsPatience:1 },
+  "Lucy":        { energy:3, calm:4, bonding:4, trainable:4, kidFriendly:4, dogFriendly:4, catFriendly:4, apartmentOk:4, needsPatience:1 },
+  "Woodstock":   { energy:2, calm:4, bonding:3, trainable:4, kidFriendly:4, dogFriendly:4, catFriendly:2, apartmentOk:3, needsPatience:1 },
+  "Randy":       { energy:2, calm:4, bonding:3, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:4, apartmentOk:3, needsPatience:2 },
+  "Grasshopper": { energy:3, calm:3, bonding:4, trainable:3, kidFriendly:4, dogFriendly:4, catFriendly:4, apartmentOk:3, needsPatience:2 },
+  "Artemis":     { energy:2, calm:4, bonding:5, trainable:4, kidFriendly:4, dogFriendly:4, catFriendly:4, apartmentOk:3, needsPatience:1 },
+  "Jovi":        { energy:2, calm:4, bonding:4, trainable:4, kidFriendly:3, dogFriendly:4, catFriendly:4, apartmentOk:4, needsPatience:2 },
+};
+
+function parseQuery(raw) {
+  const q = raw.toLowerCase();
+  const has = (...words) => words.some(w => q.includes(w));
+  return {
+    active:      has("hik","trail","run","jog","active","outdoor","adventur","sport","exercis","camping","backpack"),
+    calm:        has("calm","quiet","relax","chill","couch","lazy","mellow","low energy","low-energy","slow","peaceful","homebody","laid back","laid-back"),
+    kids:        has("kid","child","children","toddler","baby","babies","son","daughter","family","little one"),
+    hasDog:      has("already have a dog","other dog","have a dog","another dog","my dog","existing dog","two dogs","dog at home"),
+    hasCat:      has("cat","kitten","kitty","feline"),
+    single:      has("single","just me","by myself","solo","living alone","live alone","one person"),
+    firstTime:   has("first dog","first time","never had","new to dog","beginner","no experience"),
+    experienced: has("experienc","had dogs before","grown up with dog","raised dog","previous dog"),
+    smallSpace:  has("apartment","condo","small home","small house","small space","studio","no yard","without yard"),
+    wantsBond:   has("companion","loyal","shadow","follow me","velcro","best friend","my person","cuddl","snuggl","lap dog","love bug"),
+    wantsPlayful:has("playful","play","fetch","fun","toy","silly","goofball","bouncy","lively"),
+    wantsSenior: has("older dog","senior dog","mature dog","settled dog","already trained","done with puppies","calm adult"),
+    wantsPuppy:  has("puppy","puppies","young dog","grow together","baby dog"),
+    wantsLarge:  has("big dog","large dog","large breed","giant"),
+    wantsSmall:  has("small dog","little dog","small breed","tiny dog"),
+  };
+}
+
+function scoreDog(dog, sig) {
+  const t = TRAITS[dog.name];
+  if (!t) return 0;
+  let s = 50;
+
+  if (sig.active)       s += (t.energy - 3) * 12;
+  if (sig.calm)       { s += t.calm * 8; s -= t.energy * 4; }
+  if (sig.kids)       { s += (dog.goodWithKids === true ? 30 : dog.goodWithKids === false ? -35 : 0) + t.kidFriendly * 6; }
+  if (sig.hasDog)     { s += (dog.goodWithDogs === true ? 25 : dog.goodWithDogs === false ? -30 : 0) + t.dogFriendly * 5; }
+  if (sig.hasCat)     { s += (dog.goodWithCats === true ? 35 : dog.goodWithCats === false ? -50 : 0) + t.catFriendly * 6; }
+  if (sig.single || sig.wantsBond) s += t.bonding * 8;
+  if (sig.smallSpace) { s += t.apartmentOk * 8 + t.calm * 3; if (dog.size === 'large') s -= 15; }
+  if (sig.firstTime)  { s += (5 - t.needsPatience) * 10 + t.trainable * 6; }
+  if (sig.wantsSenior){ const ag = ageGroup(dog); s += ag==='senior'?28 : ag==='adult'?12 : ag==='puppy'?-25:0; }
+  if (sig.wantsPuppy) { const ag = ageGroup(dog); s += ag==='puppy'?32 : ag==='young'?16 : ag==='senior'?-20:0; }
+  if (sig.wantsPlayful) { s += t.energy * 5; }
+  if (sig.wantsLarge && dog.size === 'large') s += 18;
+  if (sig.wantsSmall && dog.size === 'small') s += 18;
+  if (sig.wantsSmall && dog.size === 'large') s -= 15;
+
+  return Math.max(0, s);
+}
+
+function buildMatchReason(dog, sig) {
+  const t  = TRAITS[dog.name] || {};
+  const ag = ageGroup(dog);
+  const bits = [];
+
+  if (sig.active       && t.energy >= 4)       bits.push("loves staying active and has the energy for adventures");
+  if (sig.calm         && t.calm >= 4)          bits.push("is wonderfully laid-back and happy to match your pace");
+  if (sig.kids         && dog.goodWithKids)     bits.push("is great with kids");
+  if (sig.hasDog       && dog.goodWithDogs)     bits.push("gets along well with other dogs");
+  if (sig.hasCat       && dog.goodWithCats)     bits.push("can live peacefully with cats");
+  if ((sig.single||sig.wantsBond) && t.bonding>=4) bits.push("forms deep, loyal bonds with their person");
+  if (sig.smallSpace   && t.apartmentOk >= 4)  bits.push("is perfectly happy in a smaller living space");
+  if (sig.firstTime    && t.needsPatience <= 2) bits.push("is a great match for first-time dog owners");
+  if (sig.wantsSenior  && ag === 'senior')      bits.push("is a calm, settled adult — no puppy chaos required");
+  if (sig.wantsPuppy   && ag === 'puppy')       bits.push("is young with a whole life to grow alongside you");
+  if (sig.wantsPlayful && t.energy >= 4)        bits.push("is playful and always game for some fun");
+
+  if (!bits.length) bits.push("has a warmth and personality we think you'd really connect with");
+
+  const joined = bits.length === 1
+    ? bits[0]
+    : bits.slice(0, -1).join(", ") + " and " + bits[bits.length - 1];
+  return `${dog.name} ${joined}.`;
+}
+
+function buildAiCard(dog, reason) {
+  const a = document.createElement("a");
+  a.className = "ai-dog-card";
+  a.href      = dog.profileUrl || "#";
+  a.target    = "_blank";
+  a.rel       = "noopener";
+  const placeholder = `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:3rem;opacity:.3">🐶</div>`;
+  const photoHtml = dog.photo
+    ? `<img src="${dog.photo}" alt="${dog.name}" loading="lazy" onerror="this.parentElement.innerHTML='${placeholder}'">`
+    : placeholder;
+  a.innerHTML = `
+    <div class="ai-card-photo">${photoHtml}</div>
+    <div class="ai-card-body">
+      <div class="ai-card-name">${dog.name}</div>
+      <div class="ai-card-breed">${dog.breed} · ${dog.ageDisplay}</div>
+      <div class="ai-card-bio">${dog.bio}</div>
+    </div>
+    <div class="ai-match-reason">${reason}</div>
+  `;
+  return a;
+}
+
+function runMatch() {
+  const query = document.getElementById("ai-input").value.trim();
+  if (!query) return;
+  const btn = document.getElementById("ai-go");
+  btn.textContent = "Matching…";
+  btn.disabled = true;
+
+  setTimeout(() => {
+    const sig      = parseQuery(query);
+    const anySignal = Object.values(sig).some(Boolean);
+    const scored   = DOGS
+      .map(d => ({ dog: d, score: scoreDog(d, sig) }))
+      .sort((a, b) => b.score - a.score);
+    const top = scored.filter(s => s.score >= (anySignal ? 52 : 0)).slice(0, 4);
+
+    const resultsEl = document.getElementById("ai-results");
+    const headingEl = document.getElementById("ai-results-heading");
+    const rowEl     = document.getElementById("ai-cards-row");
+    const noMatchEl = document.getElementById("ai-no-match");
+    rowEl.innerHTML = "";
+    resultsEl.classList.add("visible");
+
+    if (!top.length) {
+      headingEl.textContent = "";
+      noMatchEl.style.display = "block";
+    } else {
+      noMatchEl.style.display = "none";
+      headingEl.innerHTML = `We found <em>${top.length} dog${top.length !== 1 ? "s" : ""}</em> that sound like a great fit for you`;
+      top.forEach(({ dog }) => rowEl.appendChild(buildAiCard(dog, buildMatchReason(dog, sig))));
+    }
+    btn.textContent = "Find My Dog →";
+    btn.disabled = false;
+  }, 600);
+}
+
+document.getElementById("ai-go").addEventListener("click", runMatch);
+document.getElementById("ai-input").addEventListener("keydown", e => { if (e.key === "Enter") runMatch(); });
+document.getElementById("ai-clear").addEventListener("click", () => {
+  document.getElementById("ai-input").value = "";
+  document.getElementById("ai-results").classList.remove("visible");
+  document.getElementById("ai-cards-row").innerHTML = "";
+});
+
+/* ── Init ─────────────────────────────────────────── */
+buildBrowse();
+buildFilterGrid();
+document.getElementById("results-count").textContent = `${DOGS.length} dogs`;
+</script>
+</body>
+</html>
